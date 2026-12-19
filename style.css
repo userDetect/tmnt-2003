@@ -1145,3 +1145,10 @@ select {
     transform: rotate(360deg);
   }
 }
+.finished {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  height: 100%;
+}

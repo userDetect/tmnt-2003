@@ -307,6 +307,9 @@ function finish() {
   playing = false;
   remember(true);
   const next = all[current.k + 1];
+  clearTimeout(loadTimer);
+  $("#frame").innerHTML =
+    '<div class="finished"><p>Серия просмотрена</p><button class="pill solid" data-cmd="restart">Смотреть ещё раз</button></div>';
   if (prefs.auto && next) location.replace(link(next));
   else queue();
 }
@@ -352,8 +355,8 @@ window.addEventListener("message", (ev) => {
         $("#notice").hidden = true;
         remember();
       }
-      if (d.state === "paused") playing = false;
-      if (d.state === "stopped" || d.state === "ended") finish();
+      if (d.state === "paused" || d.state === "pause") playing = false;
+      if (["stopped", "ended", "completed"].includes(d.state)) finish();
       break;
     case "player:playEnd":
     case "player:ended":
